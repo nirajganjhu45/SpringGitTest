@@ -1,19 +1,33 @@
-name : maven build workflow
+name: Maven Build Workflow
 
 on:
   workflow_dispatch:
   push:
-    branches: '*'
+    branches:
+      - '*'
 
 jobs:
   maven_build:
     runs-on: ubuntu-latest
     if: ${{ github.ref_name == 'main' }}
-    steps:
-      -name: checkout repo bracnh
-       uses: actions/checkout@main
 
-      -name: Java install
-      -run:
-        sudo apt-get install openjdk-17-jdk -y
-        sudo apt install maven -y
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Java 17
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk
+
+      - name: Install Maven
+        run: |
+          sudo apt-get install -y maven
+
+      - name: Verify Installation
+        run: |
+          java -version
+          mvn -version
+
+      - name: Build Project
+        run: mvn clean install
