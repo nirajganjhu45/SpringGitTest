@@ -11,7 +11,7 @@ jobs:
     if: ${{ github.ref_name == 'main' }}
     steps:
       -name: checkout repo bracnh
-       uses: actions/checkout@v7
+       uses: actions/checkout@main
 
       -name: Java install
       -run:
